@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <title>Event program</title>
+    </head>
+    <body>
+        <h1>Event program</h1>
+        <button id="myid" onclick=show()>click me</button>
+        <script> 
+            function show(){
+                var btn=document.getElementById("myid");
+                btn.style.backgroundColor="blue";
+                btn.style.color = "white";
+                btn.innerHTML="clicked"
+                alert("hellooooooonnnnn")
+            }
+        
+            
+          
+            
+
+        </script>
+
+
+
+</body>
+
+</html>
+
+function show() {
+    var x = document.getElementById("myid");
+    x.style.backgroundColor = "red";
+    x.style.color = "white";
+    x.innerHTML = "Clicked!";
+    alert("Button clicked!");
+    x.onclick=show;
+}

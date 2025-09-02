@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>Function factorial program</title>
+    </head>
+    <body>
+        <script>    
+
+            function fact(i,num)
+            {
+                var num = prompt("Enter a number to find its factorial:");
+               while(num>0)
+               {  i=i*num;
+                  num--;
+               }
+               document.write("Factorial is: " + i);
+            }
+            fact(1);
+
+        function tab(num)
+        {
+            document.write("<br>" + "your table of" + num + "is here:" + "<br>");
+            for(i=1;i<=10;i++)
+            {
+                var j = num * i;
+                
+                document.write(j + "<br>");
+            }
+           
+        }
+        tab(5);
+              
+
+
+
+        
+
+
+
+        </script>
+
+
+
+    </body>
+
+</html>

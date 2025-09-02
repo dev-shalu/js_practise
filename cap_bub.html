@@ -1,0 +1,66 @@
+<html>
+    <head>
+        <title>capture and bubbling program</title>
+    </head>
+    <body>
+        <h1>capture and bubbling program</h1>
+        <a id="mylink" href="https://www.google.com">Open Google</a>
+    
+        <div id="one" style="background-color:red">1
+            <div id="two" style="background-color:blue">2
+                <div id="three" style="background-color:yellow">3
+                     <div id="four" style="background-color:green">4
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      <script>
+         function show1(e){
+            console.log("bubble phase:" + 1);
+        }
+        function show2(e){
+            console.log("bubble phase:" + 2);
+          
+        }
+        function show3(e){
+            console.log("bubble phase:" + 3);
+            //e.currenttarget;
+            //e.stopPropagation();
+        }
+        function show4(e){
+            console.log("bubble phase:" + 4);
+        }
+        
+        //
+        function hide(e){
+            e.preventDefault();
+        }
+        var on = document.getElementById("one");
+        var tw = document.getElementById("two");
+        var th = document.getElementById("three");
+        var fo= document.getElementById("four");
+        var a= document.getElementById("mylink");
+
+        on.addEventListener("click",show1,false);
+        tw.addEventListener("click",show2,false);
+        th.addEventListener("click",show3,false);
+        fo.addEventListener("click",show4,false);
+        //a.addEventListener("click",hide, false);
+
+        //same for capture phase change false to true.
+
+       
+        
+
+    </script>
+      
+
+    
+
+
+
+</body>
+
+</html>
+        

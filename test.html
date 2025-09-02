@@ -1,0 +1,21 @@
+<html>
+
+<head>
+    <title>form</title>
+</head>
+
+<body>
+
+<input type="text" id="myInput">
+<button id="myBtn" onclick="alert('Submitted')">Submit</button>
+
+<script>
+  document.getElementById("myInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      document.getElementById("myBtn").click();
+    }
+  });
+</script>
+
+</body>
+</html>

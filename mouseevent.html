@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <title>Mouse Event</title>
+    </head>
+    <body>
+        <h1>Mouse Event</h1>
+
+        Name<input type="text" id="name">
+        <button id="btn">submit</button>
+
+    <script>
+       
+        function me(e){
+            console.log("mouse hover working");
+            this.style.backgroundColor="yellow";
+        }
+        function me1(){
+            console.log("mouse out is working");
+           
+           this.style.backgroundColor="white";
+        }
+        function submit(e){
+            console.log("submit");
+            t.style.backgroundColor="pink";
+            b.style.backgroundColor="green";
+
+            
+            b.innerHTML="submitted";
+        }
+        var t= document.getElementById("name");
+        var b= document.getElementById("btn");
+
+        t.addEventListener("mouseover",me);
+        t.addEventListener("mouseout",me1);
+        b.addEventListener("click",me1);
+        b.addEventListener("click",submit);
+        
+         //to check window height and width
+         var ih= window.innerHeight;
+        console.log("ih=" + ih);
+        document.write("ih=" + ih);
+        
+        var iw= window.innerWidth;
+        console.log("iw=" + iw);
+        document.write("iw=" + iw);
+
+        var ow= window.outerWidth;
+        console.log("ow=" +ow);
+        document.write("ow=" + ow);
+
+        var oh= window.outerHeight;
+
+        console.log("oh=" + oh);
+        document.write("oh=" + oh);
+
+       
+
+
+
+    </script>

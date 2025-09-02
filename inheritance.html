@@ -1,0 +1,36 @@
+<html>
+
+<head>
+    <title>inheritance Function program</title>
+</head>
+
+<body>
+    <script>
+
+        var Mobile = function () {
+            this.model = 'galaxy';
+        }
+        Mobile.prototype.price = 3000;
+
+        var Samsung = function () {
+            this.a = 10;
+            Mobile.call(this);
+
+        }
+        Samsung.prototype = Object.create(Mobile.prototype);
+
+
+        var s = new Samsung();
+        document.write(s.model);
+        document.write(s.price);
+
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>

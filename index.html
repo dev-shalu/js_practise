@@ -1,0 +1,145 @@
+<html>
+
+<head>
+    <title>form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div id="design"
+        style="box-sizing: border-box; height:420px; width:500Px; background-color: #FFF4A3; border-radius:20px; margin:100px auto 20px; padding:40px 30px 70px;">
+        <h1 style="color:rgb(9, 9, 125); text-align:center;"><b>To-Do List <i class="fas fa-tasks"></i><br></br>
+        </h1>
+        <!-- <i class="fa-solid fa-notes"></i> -->
+
+        <div id="mydiv" style="  width: 300px; margin: 10px; display: flex; "><br></br>
+
+
+            <input type="text" id="name" value="" name="uname" placeholder="Add Notes"
+                style=" width:100% ; height:40px; align:center; " />
+            <input type="button" id="btn" value="Add"
+                style="color: black;border-radius:5px;width: 92px;height:auto;color: black;background-color: #f9e8dbb0;" />
+            <br></br>
+        </div>
+
+        <table border="1" id="mytable" style="margin-left: 10px; margin-right:90px; width:300px; height:auto;">
+
+            <th id="row" style="text-align: center; width:300px; color: #09087d;">My Notes</th>
+            <!-- <th>Action</th><br></br> -->
+
+
+        </table>
+    </div>
+    <script>
+        var firstcolumn;
+        function edit() {
+            btn.value = "Edit";
+
+            var row = this.closest("tr");
+            firstcolumn = row.querySelector("td");
+
+            inputText.value = firstcolumn.textContent;
+
+            console.log(firstcolumn);
+
+        }
+
+        function del() {
+            if (confirm("are you sure?")) {
+                ;
+
+                var row = this.closest("tr");
+                //table.deleteRow();
+                row.remove();
+                inputText.value = '';
+
+            }
+        }
+
+
+        function disp(e) {
+            if (inputText.value == '') {
+                alert("Please enter a name");
+            }
+            else {
+                if (btn.value == "Add") {
+                    var row = table.insertRow(1);
+                    var column = row.insertCell();
+                    var columnedit = row.insertCell();
+                    var columndel = row.insertCell();
+                    column.innerHTML = inputText.value;
+                    //console.log(column);
+                    columnedit.innerHTML = '<td><button id="edit"><i class="fas fa-edit"></button></td>';
+                    columndel.innerHTML = '<td><button id="delcol"><i class="fas fa-trash-alt"></button></td>';
+
+
+
+                    document.querySelectorAll("#delcol").forEach(button => {
+                        button.addEventListener("click", del)
+                    });
+
+                    document.querySelectorAll("#edit").forEach(button => {
+                        button.addEventListener("click", edit)
+                    });
+                }
+
+                if (btn.value == "Edit") {
+                    firstcolumn.textContent = inputText.value;
+                    btn.value = "Add";
+                }
+
+
+
+
+                inputText.value = '';
+
+
+            }
+
+        }
+
+
+
+
+        function enter(e) {
+
+            if (event.key === "Enter")
+                document.getElementById("btn").click();
+        }
+
+        function update() {
+
+            if (btn.value == "Edit") {
+                btn.addEventListener("click", edit);
+            }
+            else {
+                btn.addEventListener("click", add);
+            }
+        }
+
+        var table = document.getElementById("mytable");
+        var div = document.getElementById("mydiv");
+        var inputText = document.getElementById("name");
+        // var deleteBtn = document.getElementById("del");
+        var btn = document.getElementById("btn");
+
+        btn.addEventListener("click", disp);
+        inputText.addEventListener("keypress", enter);
+        // inputText.addEventListener("keypress", save);
+
+
+
+
+
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>

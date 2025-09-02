@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>closure</title>
+    </head>
+    <body>
+        <script> 
+
+        function test(){
+            var count=0;
+           console.log("testing");
+         return function upcount(){
+                count++;
+                console.log(`inner function==`,count);
+                return count;
+            }
+            //upcount();
+         }
+        //console.log(`outer function==` ,count);
+        var t=test();
+        t();
+        t();
+        t();
+  
+        </script>
+
+
+
+</body>
+
+</html>

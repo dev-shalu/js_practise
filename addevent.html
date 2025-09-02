@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>Event program</title>
+    </head>
+    <body>
+        <h1>add Event listener program</h1>
+        <button id="myid">click me</button>
+        <button id="id2">hover please</button>
+        <script> 
+        function show(){
+
+        alert("add event listener program");
+        }
+        function disp(){
+            alert("function 2 is calling");
+        }
+        var btn =document.getElementById("myid");
+        btn.addEventListener("click", show);
+        var btn1 =document.getElementById("id2");
+        btn1.addEventListener("mouseover",disp);
+
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>

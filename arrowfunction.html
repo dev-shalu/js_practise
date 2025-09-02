@@ -1,0 +1,36 @@
+<html>
+
+<body>
+    <script>
+        const obj = {
+            name: "shalu",
+            greet: function () {
+                setTimeout(function () {
+                    console.log("hello:", this.name)
+                }, 1000);
+
+
+            }
+        }
+        obj.greet();
+
+        //output m this.name ni chlega bcz this global object ko refer krta h yha use ek empty window milegi so it not showing anything.
+
+        const obj1 = {
+            name: "shalu",
+            greet: function () {
+                setTimeout(()=> {
+                    console.log("hello:", this.name)
+                }, 1000);
+
+
+            }
+        }
+        obj1.greet();
+
+        //now arrow function m ye this work krega because ye apne surrounding scope ko check krta h
+        
+    </script>
+</body>
+
+</html>

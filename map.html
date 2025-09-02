@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <title>map and reduce</title>
+    </head>
+    <body>
+        <script> 
+
+        var arr = [1, 2, 3, 4, 5];
+       var newArr= arr.map((value)=>{
+            return value*value;
+        })
+        console.log(newArr);
+
+        var arr1 = arr.filter(value=>{
+            return value>3;
+        })
+        console.log(arr1);
+
+        var arr2 = arr.reduce((acc,curr)=>{
+            console.log(`acc= ${acc},curr=${curr}`);
+            return acc + curr;
+            
+        })
+        console.log(arr2);
+        </script>
+
+       
+
+
+</body>
+
+</html>

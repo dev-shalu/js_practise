@@ -1,0 +1,69 @@
+<!-- <html>
+    <head>
+        <title>factory Function program</title>
+    </head>
+    <body>
+        <script> 
+
+         function mobile() {
+            return{
+                model:'galaxy',
+                price:function() {
+                    return ("price is 300");
+                }
+
+                };
+            }
+
+        var samsung = mobile();
+        document.write(samsung.model);
+        document.write(samsung.price());
+         
+         </script>
+
+
+
+</body>
+
+</html> -->
+
+<html>
+    <head>
+        <title>factory Function program</title>
+    </head>
+    <body>
+        <script> 
+//constructor program
+         var Mobile =function (model_no) {
+        
+               this.model=model_no;
+               var ram ='3gb';  //private function declare.
+               this.price=function() {
+                    //document.write (this.model + "<br>" +"price is 300");
+                    document.write(this.model +  "price is 300");
+                    this.selling_price=function(){
+                        document.write("your model is" + this.model + "with ram" + ram);
+                    }
+                }
+
+                };
+    
+
+        var samsung = new Mobile('galaxy');
+       // document.write(samsung.model);
+       // document.write(samsung.price());
+      
+          //samsung.model;
+        samsung.price();
+        samsung.sp=2000; //created new property
+        document.write("<br>" + "selling price is" + samsung.sp);
+        samsung.selling_price();
+         
+         </script>
+
+
+
+</body>
+
+</html>
+

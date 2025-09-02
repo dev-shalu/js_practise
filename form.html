@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <title>form</title>
+    </head>
+    <body>
+        <h1>Name Form</h1>
+        <form action="">
+        Name<input type="text" id="name" value="" name="uname"/> </br> <br/>
+        <input type="button" id="btn" value="submit"/>
+        
+        <!-- <button id="btn">submit</button> -->
+        </form>
+        <script>
+
+        function disp(){
+            document.write("your name is:" ,v.value);
+            v.value='';
+
+        }
+        // function del() {
+        //     alert("are you sure?");
+        //     delete v.value;
+
+        // }
+        var v=document.getElementById("name");
+        var b= document.getElementById("btn");
+        //var a = document.getEleemntById("link");
+
+        b.addEventListener("click",disp);
+       // a.addEvetListener("click",del);
+        </script>
+      
+
+
+
+    </body>
+    
+    </html>

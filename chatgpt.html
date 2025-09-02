@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+</head>
+<body>
+
+  <h2>My To-Do App</h2>
+
+  <!-- input and button -->
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+
+  <!-- container for the table -->
+  <div id="todoList"></div>
+
+  <script>
+    // array to store tasks
+    var tasks = [];
+
+    // function to render the todo list using a STRING
+    function renderList() {
+      var str = `
+        <table border="1" width="300">
+          <tr>
+            <th>Task</th>
+            <th>Action</th>
+          </tr>
+      `;
+
+      // loop through tasks and add rows
+      for (var i = 0; i < tasks.length; i++) {
+        str += `
+          <tr>
+            <td>${tasks[i]}</td>
+            <td>
+              <button onclick="deleteTask(${i})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }
+
+      str += `</table>`;
+
+      // put the string into the div
+      document.getElementById("todoList").innerHTML = str;
+    }
+
+    // add new task
+    function addTask() {
+      var input = document.getElementById("taskInput");
+      var value = input.value.trim();
+
+      if (value === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      // add task at the END (use unshift() for top)
+      tasks.push(value);
+
+      input.value = ""; // clear box
+      renderList();     // refresh table
+    }
+
+    // delete task
+    function deleteTask(index) {
+      tasks.splice(index, 1); // remove from array
+      renderList();           // refresh table
+    }
+
+    // initial render (empty table)
+    renderList();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>factory Function program</title>
+    </head>
+    <body>
+        <script> 
+
+        var Mobile =function(){
+
+            this.model='galaxy';
+            this.price="price is 4000";
+            document.write(this.model + "<br>" + this.price);
+        }
+        var samsung = new Mobile();
+        Mobile.prototype.ram = '3gb';
+        Mobile.prototype.sam =function()
+        {
+            document.write("hello, welcome here:" + samsung.ram);
+        }
+            samsung.price;
+            document.write(samsung.ram);
+           samsung.sam();
+        
+</script>
+
+
+
+</body>
+
+</html>

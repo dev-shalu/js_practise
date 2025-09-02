@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <title>factory Function program</title>
+    </head>
+    <body>
+        <script> 
+
+                var t = new Date();
+                document.write(t + "<br>");
+                
+                function formonth(mname){
+                    var date = mname.getDate();
+                    var month = mname.getMonth();
+                    var year = mname.getFullYear();
+
+                    var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                    document.write("Today is " + date + " " + m[month] + " " + year);
+
+                }
+                 formonth(t);
+
+
+
+
+
+
+
+
+
+        </script>
+
+
+
+    </body>
+
+</html>

@@ -1,0 +1,103 @@
+<html>
+
+<head>
+    <title>form using Array</title>
+</head>
+
+<body>
+    <h1><b>To Do List</h1>
+    <div id="mydiv"> </div>
+    <input id="inputText" value="" name="notes" Placeholder="Add Notes"></input>
+    <input type="button" id="btn" value="Add"></input>
+
+    <table id="table", border="1">
+        <th>My Notes</th>
+        <th>Action</th>
+        <tbody>
+            <!-- <tr>
+                <td>Notes</td>
+                <td>Edit</td>
+                <td>Delete</td>
+
+
+            </tr> -->
+        </tbody>
+
+    </table>
+
+
+    <script>
+                 var arr = [];
+
+
+        function disp() {
+
+              var value = inputText.value;
+             if ( value.trim()== "" ) { 
+                alert("Notes cannot be blank");
+            }
+             
+                else{
+                var tr = document.createElement('tr');
+                var td1 = tr.appendChild(document.createElement('td'));
+                var td2 = tr.appendChild(document.createElement('td'));
+                var td3 = tr.appendChild(document.createElement('td'));
+
+               // table.insertBefore(tr, table.rows[1]);
+
+                td1.innerHTML = inputText.value;
+                td2.innerHTML = "<button id='edit'>Edit</button>"
+                td3.innerHTML = "<button id='del'>Delete</button>"
+
+                document.getElementById("table").appendChild(tr);
+                   
+                    arr.unshift(value);
+
+                    document.querySelectorAll("#del").forEach((button) => { button.addEventListener("click", del) });
+
+                    // console.log(key);
+                    
+                inputText.value = '';
+            }
+        }
+      
+        function del() {
+            for(var i=0; i<arr.length;i++){
+               console.log (arr[i].key);
+            }
+            var key= arr.length+1;
+            arr.splice(key,1);
+           console.log(arr.keys());
+           console.log(arr.length);
+            console.log("delete function");
+        }
+
+
+
+        console.log(arr);
+        var inputText = document.getElementById("inputText");
+        var edit = document.getElementById("edit");
+        var div = document.getElementById("mydiv")
+        var btn = document.getElementById("btn");
+        btn.addEventListener("click", disp);
+        // del_value.addEventListener("click",del);
+
+    </script>
+</body>
+
+</html>
+
+
+
+
+<!-- function add(){
+var arr = [];
+var html = "<table id='table' , border='1|1'>"
+    html+= "<thead>";
+        html+= "<tr>";
+            html+= "<td>" + MyNotes + "</td>";
+            html+= "<td>" + Action + "</td>";
+            html+= "</tr>";
+        html+= "</thead>";
+    for(var i=0; i<arr.length; i++){ html+="<tr>" ; html+="<td>" + arr[i].inputText + "</td>" ; } html+="</table>" ;
+        document.getElementById("table").innerHTML=html; console.log(arr); } -->
